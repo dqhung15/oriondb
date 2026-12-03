@@ -1,4 +1,7 @@
 {
   "private": true,
-  "packageManager": "pnpm@12.9.0"
+  "packageManager": "pnpm@12.9.0",
+  "scripts": {
+    "doc:dev": "pnpm --filter oriondb-homepage dev"
+  }
 }
