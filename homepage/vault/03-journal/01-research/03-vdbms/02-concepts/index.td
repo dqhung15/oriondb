@@ -2,4 +2,4 @@
 _label: "Concepts"
 ---
 
-[[glossary-index]]
+[[[glossary-index]]]

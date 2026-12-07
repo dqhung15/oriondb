@@ -2,4 +2,4 @@
 _label: "Resources"
 ---
 
-[[directory-index]]
+[[[directory-index]]]

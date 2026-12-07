@@ -2,4 +2,4 @@
 _label: "Flashcards"
 ---
 
-[[glossary-index]]
+[[[glossary-index]]]

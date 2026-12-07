@@ -2,4 +2,4 @@
 _label: "RDBMS"
 ---
 
-[[directory-index]]
+[[[directory-index]]]
