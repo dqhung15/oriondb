@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Slotted Heap Page (8 KB)</text>
+
+  <!-- Left: Page Layout -->
+  <rect x="30" y="56" width="380" height="330" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- PageHeaderData -->
+  <rect x="46" y="72" width="348" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="60" y="90" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1a1a2e">PageHeaderData</text>
+  <text x="60" y="104" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">24 B - pd_lsn, pd_lower, pd_upper, pd_special</text>
+
+  <!-- Line Pointers -->
+  <rect x="46" y="120" width="348" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="60" y="137" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Line Pointers (4 B each)</text>
+  <text x="60" y="152" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Grows downward from pd_lower</text>
+
+  <!-- Free Space -->
+  <rect x="46" y="168" width="348" height="72" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="220" y="208" font-size="13" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Free Space</text>
+
+  <!-- Tuples -->
+  <rect x="46" y="248" width="348" height="80" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="60" y="268" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Heap Tuples</text>
+  <text x="60" y="282" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Grows upward from pd_upper</text>
+
+  <rect x="62" y="296" width="96" height="24" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.2"/>
+  <text x="110" y="312" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Tuple 3</text>
+  <rect x="166" y="296" width="96" height="24" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.2"/>
+  <text x="214" y="312" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Tuple 2</text>
+  <rect x="270" y="296" width="96" height="24" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.2"/>
+  <text x="318" y="312" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Tuple 1</text>
+
+  <!-- Special Space -->
+  <rect x="46" y="336" width="348" height="34" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="220" y="358" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Special Space (index pages only)</text>
+
+  <!-- Connector arrow to right panel -->
+  <path d="M 394 308 C 420 308, 420 180, 446 180" fill="none" stroke="#5b7ba3" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ar)"/>
+
+  <!-- Right: Tuple Header Zoom -->
+  <rect x="452" y="100" width="318" height="168" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="470" y="128" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Inside a Heap Tuple</text>
+
+  <rect x="470" y="142" width="282" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="484" y="159" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1a1a2e">HeapTupleHeaderData</text>
+  <text x="484" y="174" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">23 B - t_xmin, t_xmax, t_ctid, infomask</text>
+
+  <rect x="470" y="192" width="100" height="30" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="520" y="212" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">NULL bitmap</text>
+
+  <rect x="578" y="192" width="174" height="30" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="665" y="212" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">User data</text>
+
+  <text x="470" y="248" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">TID (block, offset) decouples index from physical layout</text>
+</svg>

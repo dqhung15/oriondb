@@ -1,0 +1,68 @@
+---
+_label: "Recovery"
+---
+
+Recovery protects **Atomicity** and **Durability** against crashes and power loss.
+
+The previous sections covered how Postgres stores data, processes queries, executes transactions, and manages concurrent access. This section addresses what happens when things go wrong: crashes and power loss.
+
+The recovery strategy starts from a fundamental design choice about when dirty pages reach disk.
+
+## Buffer policy: steal / no-force
+
+- **Steal**: dirty pages from uncommitted transactions can be flushed to disk before commit.
+- **No-force**: data pages are not forced to disk on commit (random 8 KB fsyncs would destroy throughput).
+- The solution: **Write-Ahead Logging (WAL)** turns commit durability into fast sequential appends.
+
+## WAL structure
+
+WAL is the mechanism that makes steal/no-force work. Two rules: (1) log every page modification before the dirty page can be written to disk, (2) fsync the WAL buffer before COMMIT returns.
+
+![PostgreSQL WAL hierarchy](./_assets/wal-structure.svg)
+
+| Layer | Size | Role |
+| --- | --- | --- |
+| Logical log | 16 EB virtual | Each record gets a unique 64-bit **LSN** |
+| WAL segment | 16 MB files | Stored in `pg_wal/` |
+| XLOG record | Variable | Contains txid, resource manager info, and either a backup block or delta |
+
+## Full-Page Writes
+
+WAL alone is not enough. There is a subtle problem: Postgres writes 8 KB pages, but OS/disks write 512 B or 4 KB sectors. A power cut mid-flush leaves a **torn page** where delta records cannot be replayed.
+
+The fix: on the first modification to any page after a checkpoint, Postgres logs the **entire 8 KB page** into WAL. Later changes log only small deltas.
+
+## Checkpoints
+
+WAL grows unboundedly, and replaying from the beginning would be too slow. Checkpoints bound the replay window.
+
+- Triggered by timeout (300s), WAL size (1 GB), shutdown, or manual command.
+- The checkpointer saves the current WAL position as the **REDO point**, flushes all dirty pages to disk, and updates `pg_control` with the latest checkpoint LSN.
+
+## REDO-only crash recovery
+
+With WAL, Full-Page Writes, and checkpoints in place, recovery becomes straightforward: replay from the last checkpoint.
+
+![WAL write path](./_assets/wal-write-path.svg)
+
+![Crash recovery](./_assets/wal-recovery.svg)
+
+- **No UNDO log needed**: MVCC + `pg_xact` already hides uncommitted tuples after REDO.
+
+## Takeaways for OrionDB
+
+::: note
+These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-overview/index) for validation against existing systems.
+:::
+
+- **Borrow WAL + checkpoints.**
+  - HNSW graphs live in RAM and are expensive to rebuild from scratch.
+  - Sequential WAL gives fast durability; periodic checkpoints bound restart replay time and allow WAL truncation.
+- **Drop Full-Page Writes.**
+  - Logging 8 KB page images causes massive post-checkpoint WAL spikes.
+  - OrionDB can log logical operations (`UPSERT(id, vector, payload)`, `DELETE(id)`) paired with immutable segment writes + atomic rename on checkpoint.
+  - No torn pages, no FPI overhead.
+
+::: note Open question
+Postgres's "no UNDO" property relies on MVCC hiding uncommitted tuples via `pg_xact`. OrionDB's proposed model (immutable segments + tombstone bitsets) is fundamentally different. What happens to in-flight writes during a crash? This needs to be resolved alongside the transaction guarantees question. See [03-vdbms-overview](../../03-vdbms-overview/index).
+:::

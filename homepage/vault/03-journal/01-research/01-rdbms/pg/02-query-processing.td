@@ -1,0 +1,60 @@
+---
+_label: "Query Processing"
+---
+
+SQL is declarative: users specify *what* they want, not *how* to fetch it. Every query runs inside the client's backend process through a 5-stage pipeline:
+
+![PostgreSQL query processing pipeline](./_assets/query-pipeline.svg)
+
+## The 5 stages
+
+| Stage | Input -> Output | Responsibility |
+| --- | --- | --- |
+| **Parser** | SQL text -> Parse tree | Syntax check only (does *not* verify table/column existence) |
+| **Analyzer** | Parse tree -> Query tree | Semantic checks against system catalogs |
+| **Rewriter** | Query tree -> Query tree | Applies rules (e.g. expands views into subqueries) |
+| **Planner** | Query tree -> Plan tree | Pure cost-based optimization: picks scans, joins, ordering |
+| **Executor** | Plan tree -> Result rows | Walks plan nodes, reads/writes pages via `shared_buffers` |
+
+::: details Query tree structure (Analyzer output)
+- **Target list**: output columns (`*` expanded into explicit columns).
+- **Range table**: tables resolved to OIDs.
+- **Join tree**: `FROM` and `WHERE` clauses.
+- **Sort clause**: `ORDER BY` / `GROUP BY`.
+:::
+
+## Planner: cost-based optimization
+
+- Purely cost-based, no rule-based optimizer or native planner hints.
+- Costs are dimensionless relative estimates from `pg_statistic` (populated by `ANALYZE`). 1 sequential page read = `1.0` by default.
+- Cost has two components (visible in `EXPLAIN`):
+  - **Startup cost**: work before the first tuple (e.g. descending a B-tree).
+  - **Run cost**: work to fetch all matching tuples.
+
+## Executor: scans & joins
+
+| Scan Type | Mechanism | When chosen |
+| --- | --- | --- |
+| **Sequential scan** | Reads every heap page in order | Small tables, no index, or high selectivity |
+| **Index scan** | Searches index for (key, TID), fetches heap | Selective filter on indexed column |
+| **Index-only scan** | Reads from index + checks VM, skips heap | All needed columns in index, page all-visible |
+
+| Join Type | Conditions | Mechanism |
+| --- | --- | --- |
+| **Nested loop** | Any | Loops outer against inner (plain, materialized, or indexed) |
+| **Merge join** | Equi-joins | Sorts both sides, merges with two pointers |
+| **Hash join** | Equi-joins | Builds hash table on inner, probes with outer |
+
+## Takeaways for OrionDB
+
+::: note
+These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-overview/index) for validation against existing systems.
+:::
+
+- **Skip the SQL compiler tax.**
+  - Postgres pays a 5-stage pipeline to support arbitrary relational algebra.
+  - A VDBMS exposes a focused API (top-k ANN + metadata filters), so OrionDB can dispatch structured RPC/API requests directly, similar to NoSQL engines.
+- **The planner doesn't understand ANN recall.**
+  - Postgres's cost model estimates B-tree selectivity, not ANN recall.
+  - Choosing between "B-tree filter first" vs "HNSW scan first" is brittle when predicates are selective.
+  - OrionDB should co-design metadata filter bitsets directly inside ANN graph traversal instead of treating them as separate planner paths.

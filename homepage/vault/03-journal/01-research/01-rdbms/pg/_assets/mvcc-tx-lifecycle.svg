@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Transaction Lifecycle</text>
+
+  <!-- Stage 1: Lazy XID -->
+  <rect x="30" y="56" width="220" height="186" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.6"/>
+  <rect x="30" y="56" width="220" height="30" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.6"/>
+  <text x="44" y="76" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">1. Lazy XID Allocation</text>
+
+  <rect x="46" y="100" width="188" height="36" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="140" y="116" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">BEGIN</text>
+  <text x="140" y="130" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Virtual XID only (local)</text>
+
+  <line x1="140" y1="136" x2="140" y2="156" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <rect x="46" y="160" width="188" height="36" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="140" y="176" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">First write</text>
+  <text x="140" y="190" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Assigns real 32-bit XID</text>
+
+  <text x="140" y="224" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Read-only tx never burns an XID</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="250" y1="150" x2="286" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- Stage 2: Statement Execution -->
+  <rect x="292" y="56" width="220" height="186" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="292" y="56" width="220" height="30" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.6"/>
+  <text x="306" y="76" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">2. Statement Execution</text>
+
+  <text x="308" y="108" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Acquire locks</text>
+  <text x="318" y="122" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">Reads never block writes</text>
+
+  <text x="308" y="146" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Take snapshot</text>
+  <text x="318" y="160" font-size="9" font-family="JetBrains Mono, monospace" fill="#334155">xmin:xmax:xip_list</text>
+
+  <text x="308" y="184" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Execute in shared buffers</text>
+  <text x="318" y="198" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">Append tuple + WAL record</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="512" y1="150" x2="548" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- Stage 3: Ending -->
+  <rect x="554" y="56" width="220" height="186" rx="4" fill="#ffffff" stroke="#5a8a6e" stroke-width="1.6"/>
+  <rect x="554" y="56" width="220" height="30" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1.6"/>
+  <text x="568" y="76" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">3. Commit &amp; Abort</text>
+
+  <rect x="570" y="100" width="188" height="52" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1.4"/>
+  <text x="584" y="118" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">COMMIT</text>
+  <text x="584" y="132" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">fsync WAL, flip pg_xact,</text>
+  <text x="584" y="144" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">release locks</text>
+
+  <rect x="570" y="162" width="188" height="52" rx="4" fill="#f5f5f5" stroke="#a85454" stroke-width="1.4"/>
+  <text x="584" y="180" font-size="11" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">ABORT</text>
+  <text x="584" y="194" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">Flip pg_xact to ABORTED</text>
+  <text x="584" y="206" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#334155">Dead tuples cleaned by VACUUM</text>
+</svg>

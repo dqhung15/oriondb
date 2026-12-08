@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">MVCC Inline UPDATE (txid = 100)</text>
+
+  <!-- Old Tuple -->
+  <rect x="80" y="64" width="240" height="130" rx="4" fill="#ffffff" stroke="#a85454" stroke-width="1.6"/>
+  <text x="200" y="90" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Old Tuple (0,1)</text>
+
+  <text x="104" y="118" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">t_xmin = 99</text>
+  <text x="104" y="140" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#a85454">t_xmax = 100</text>
+  <text x="104" y="162" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">t_ctid = (0,2)</text>
+  <text x="104" y="182" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#64748b">Marked dead - needs VACUUM</text>
+
+  <!-- Arrow -->
+  <line x1="320" y1="130" x2="458" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+  <text x="390" y="118" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">UPDATE</text>
+
+  <!-- New Tuple -->
+  <rect x="460" y="64" width="240" height="130" rx="4" fill="#ffffff" stroke="#5a8a6e" stroke-width="1.6"/>
+  <text x="580" y="90" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">New Tuple (0,2)</text>
+
+  <text x="484" y="118" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#5a8a6e">t_xmin = 100</text>
+  <text x="484" y="140" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">t_xmax = 0</text>
+  <text x="484" y="162" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">t_ctid = (0,2)</text>
+  <text x="484" y="182" font-size="9" font-family="Inter, system-ui, sans-serif" fill="#64748b">Live - self-pointing ctid</text>
+</svg>

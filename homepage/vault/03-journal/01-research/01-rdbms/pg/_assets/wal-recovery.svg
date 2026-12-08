@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Crash Recovery (REDO-only)</text>
+
+  <!-- pg_control -->
+  <rect x="30" y="60" width="150" height="130" rx="4" fill="#ffffff" stroke="#a85454" stroke-width="1.6"/>
+  <text x="105" y="84" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">pg_control</text>
+  <text x="105" y="108" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Locates latest</text>
+  <text x="105" y="124" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">checkpoint</text>
+  <text x="105" y="150" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#a85454">Find REDO point</text>
+  <text x="105" y="174" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Start LSN for replay</text>
+
+  <!-- Arrow -->
+  <line x1="180" y1="125" x2="216" y2="125" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- Sequential WAL Replay container -->
+  <rect x="222" y="56" width="548" height="142" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.4"/>
+  <text x="240" y="78" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Sequential WAL Replay (LSN order)</text>
+
+  <!-- REDO Point -->
+  <rect x="240" y="92" width="130" height="88" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="305" y="116" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">REDO Point</text>
+  <text x="305" y="138" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Checkpoint</text>
+  <text x="305" y="154" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">start LSN</text>
+
+  <!-- Arrow -->
+  <line x1="370" y1="136" x2="406" y2="136" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- Backup Block -->
+  <rect x="412" y="92" width="160" height="88" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="492" y="114" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Backup Block</text>
+  <text x="492" y="134" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Full-page image</text>
+  <text x="492" y="154" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5b7ba3">Idempotent</text>
+  <text x="492" y="170" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Overwrites unconditionally</text>
+
+  <!-- Arrow -->
+  <line x1="572" y1="136" x2="608" y2="136" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- Delta Record -->
+  <rect x="614" y="92" width="140" height="88" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="684" y="114" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Delta Record</text>
+  <text x="684" y="136" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#334155">IF LSN &gt; pd_lsn</text>
+  <text x="684" y="154" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Conditional</text>
+  <text x="684" y="170" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Apply only if needed</text>
+</svg>

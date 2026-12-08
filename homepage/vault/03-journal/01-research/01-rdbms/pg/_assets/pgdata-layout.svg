@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">PGDATA Directory Layout</text>
+
+  <!-- Root PGDATA -->
+  <rect x="30" y="60" width="140" height="44" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="100" y="87" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">$PGDATA/</text>
+
+  <!-- Trunk lines -->
+  <line x1="170" y1="82" x2="200" y2="82" stroke="#334155" stroke-width="1.4"/>
+  <line x1="200" y1="62" x2="200" y2="342" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- base/ -->
+  <line x1="200" y1="62" x2="234" y2="62" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="240" y="44" width="140" height="38" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="254" y="68" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">base/</text>
+
+  <!-- global/ -->
+  <line x1="200" y1="132" x2="234" y2="132" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="240" y="114" width="140" height="38" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="254" y="138" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">global/</text>
+
+  <!-- pg_wal/ -->
+  <line x1="200" y1="202" x2="234" y2="202" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="240" y="184" width="140" height="38" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="254" y="208" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">pg_wal/</text>
+
+  <!-- pg_xact/ -->
+  <line x1="200" y1="272" x2="234" y2="272" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="240" y="254" width="140" height="38" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="254" y="278" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">pg_xact/</text>
+
+  <!-- pg_tblspc/ -->
+  <line x1="200" y1="342" x2="234" y2="342" stroke="#334155" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="240" y="324" width="140" height="38" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="254" y="348" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">pg_tblspc/</text>
+
+  <!-- Zoom arrow from base/ -->
+  <line x1="380" y1="63" x2="430" y2="63" stroke="#5b7ba3" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- Zoom box: base/db_oid/ -->
+  <rect x="436" y="44" width="334" height="330" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.6"/>
+  <text x="456" y="72" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#5b7ba3">base/&lt;db_oid&gt;/</text>
+
+  <!-- Fork 0 (Main) -->
+  <rect x="456" y="96" width="294" height="48" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.2"/>
+  <text x="470" y="117" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">Fork 0 - Main</text>
+  <text x="470" y="134" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Heap / index data, 1 GB segments</text>
+
+  <!-- Fork 1 (FSM) -->
+  <rect x="456" y="162" width="294" height="48" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.2"/>
+  <text x="470" y="183" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">Fork 1 - FSM</text>
+  <text x="470" y="200" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Free space per page</text>
+
+  <!-- Fork 2 (VM) -->
+  <rect x="456" y="228" width="294" height="48" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.2"/>
+  <text x="470" y="249" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">Fork 2 - VM</text>
+  <text x="470" y="266" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">All-visible / all-frozen flags</text>
+
+  <!-- TOAST -->
+  <rect x="456" y="294" width="294" height="48" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.2"/>
+  <text x="470" y="315" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace" fill="#1a1a2e">TOAST</text>
+  <text x="470" y="332" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Oversized values (&gt;2 KB)</text>
+</svg>

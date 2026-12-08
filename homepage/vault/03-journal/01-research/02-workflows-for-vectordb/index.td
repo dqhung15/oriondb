@@ -197,14 +197,40 @@ Choice of index depends on:
 
 ## Current Challenges
 
-- **Speed vs accuracy tradeoff**: Since most VDBMS queries go through ANN, this tradeoff is more central here than in any other data model. Lossless indices (e.g. R-trees) preserve accuracy but are slower; lossy indices (e.g. PQ) trade some accuracy for speed and reduced storage. This tension is especially sharp in large datasets where both are business-critical, like financial decision support systems where results must be fast and correct.
-- Growing dimensionality and sparsity
-  As domain needs grow, vectors need more dimensions. Two problems follow.
-  - **Distance unreliability:** In high-dimensional spaces, volume grows exponentially but the number of vectors does not. Points concentrate near the hypersurface, so distances between vectors become increasingly similar -> proximity loses meaning. Developing effective distance measures is an open research problem.
-  - **Increased sparsity:** Dimensions specific to one domain (e.g., cat features) don't contribute signal for others. Indexing algorithms designed for dense data struggle with sparse high-dimensional vectors.
-- Achieving general maturity
-  - VDBMSs are relatively novel. Stability, reliability, and query optimization are still under drastic development, unlike mature relational DBMSs with decades of bug fixes, broad feature sets, and large communities.
-  - Security is a particular gap: VDBMSs commonly store sensitive data (private conversations, biometric data, geospatial intelligence) but lack the battle-tested access control of older systems.
+### Speed vs accuracy tradeoff
+
+Most VDBMS queries go through ANN, which means they are approximate by nature. The question is how much accuracy to sacrifice for speed.
+
+- Lossless indices (e.g. R-trees) preserve accuracy but are slower.
+- Lossy indices (e.g. PQ) trade some accuracy for speed and reduced storage.
+
+::: details Why is this tradeoff more critical in VDBMSs than in other data models?
+In many NoSQL databases, eventual consistency trades accuracy for availability, but the impact on the end user is relatively small. In VDBMSs, an inaccurate similarity search can return completely wrong results. For instance, in a financial decision support system, results must be both fast and correct. Using multiple indices for the same vectors is one possible solution, but it requires more storage.
+:::
+
+### Growing dimensionality and sparsity
+
+As domain needs grow, vectors need more dimensions to capture richer features. Two problems follow from this.
+
+**Distance unreliability.** In high-dimensional spaces, the volume grows exponentially with the number of dimensions, but the number of vectors does not. Points concentrate near the hypersurface of the space, so distances between vectors become increasingly similar -> proximity loses meaning.
+
+::: details Why do points concentrate near the surface?
+Think of a unit sphere. In 2D, points are spread across the area. In 3D, more of the volume is near the surface. As dimensions increase, the ratio of the volume near the surface to the total volume approaches 1. So most vectors end up at roughly the same distance from each other, making Euclidean distance unreliable as a similarity measure.
+:::
+
+**Increased sparsity.** Dimensions specific to one domain (e.g., cat features in an image database) don't contribute useful signal when the database is extended to cover other domains (e.g., other animals). The data points are spread out across the space, and indexing algorithms designed for dense data struggle with this.
+
+::: details Why is sparsity a problem for indexing?
+Most vector index structures assume that similar vectors cluster together in space. When data is sparse, these clusters don't form well, so the index partitions become uneven and search performance degrades. This problem has been addressed in other data models (e.g., column-family databases), but not yet to the degree needed for high-dimensional sparse vectors.
+:::
+
+### Achieving general maturity
+
+VDBMSs are relatively novel. Stability, reliability, and query optimization are still under drastic development, unlike mature relational DBMSs with decades of bug fixes, broad feature sets, and large communities.
+
+::: details Why does maturity matter beyond stability?
+Mature DBMSs accumulate a rich set of features and integrations over time. They have large communities for support, third-party extensions, and well-established security practices. VDBMSs don't have this yet. Security is a particular gap: VDBMSs commonly store sensitive data (private conversations, biometric data, geospatial intelligence) but lack the battle-tested access control of older systems.
+:::
 
 ## References
 
