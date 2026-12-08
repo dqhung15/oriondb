@@ -9,35 +9,38 @@
 
   <!-- Circular txid Ring, centered at (200, 200), radius 110 -->
   <g transform="translate(200, 200)">
-    <!-- Full circle outline -->
-    <circle cx="0" cy="0" r="110" fill="none" stroke="#e0e0e0" stroke-width="22"/>
-    <!-- Past half: left semicircle (darker) -->
-    <path d="M 0 -110 A 110 110 0 0 0 0 110" fill="none" stroke="#c8d5e3" stroke-width="22"/>
+    <!-- Right semicircle = FUTURE (lighter) -->
+    <path d="M 0 -110 A 110 110 0 0 1 0 110" fill="none" stroke="#e0e0e0" stroke-width="22"/>
+    <!-- Left semicircle = PAST (darker) -->
+    <path d="M 0 110 A 110 110 0 0 1 0 -110" fill="none" stroke="#c8d5e3" stroke-width="22"/>
 
-    <!-- Dividing line connecting 100 (top) to 2^31+100 (bottom) -->
-    <line x1="0" y1="-92" x2="0" y2="92" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <!-- Dashed diameter from 100 (top) to 2^31+100 (bottom) -->
+    <line x1="0" y1="-88" x2="0" y2="88" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
 
-    <!-- Labels -->
-    <text x="55" y="0" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">FUTURE</text>
-    <text x="55" y="18" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - invisible</text>
+    <!-- FUTURE label (right half) -->
+    <text x="55" y="-4" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">FUTURE</text>
+    <text x="55" y="14" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B</text>
+    <text x="55" y="28" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">invisible</text>
 
-    <text x="-55" y="0" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">PAST</text>
-    <text x="-55" y="18" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - visible</text>
+    <!-- PAST label (left half) -->
+    <text x="-55" y="-4" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">PAST</text>
+    <text x="-55" y="14" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B</text>
+    <text x="-55" y="28" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">visible</text>
 
-    <!-- Current txid marker at top of circle -->
+    <!-- Current txid = 100 at top -->
     <circle cx="0" cy="-110" r="18" fill="#5b7ba3" stroke="#334155" stroke-width="1.8"/>
     <text x="0" y="-106" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#ffffff">100</text>
-    <text x="30" y="-126" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#5b7ba3">current txid</text>
+    <text x="0" y="-138" font-size="10" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5b7ba3">current txid</text>
 
-    <!-- txid 101 (future, clockwise from 100) -->
-    <circle cx="38" cy="-103" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
-    <text x="38" y="-99" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#334155">101</text>
+    <!-- txid 101 (future, clockwise on right) -->
+    <circle cx="40" cy="-102" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="40" y="-98" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#334155">101</text>
 
-    <!-- txid 99 (past, counter-clockwise from 100) -->
-    <circle cx="-38" cy="-103" r="14" fill="#f5f5f5" stroke="#334155" stroke-width="1.4"/>
-    <text x="-38" y="-99" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">99</text>
+    <!-- txid 99 (past, counter-clockwise on left) -->
+    <circle cx="-40" cy="-102" r="14" fill="#f5f5f5" stroke="#334155" stroke-width="1.4"/>
+    <text x="-40" y="-98" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">99</text>
 
-    <!-- Opposite boundary at bottom -->
+    <!-- 2^31+100 at bottom (opposite boundary) -->
     <circle cx="0" cy="110" r="17" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
     <text x="0" y="107" font-size="8" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#334155">2^31</text>
     <text x="0" y="117" font-size="8" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#334155">+100</text>
