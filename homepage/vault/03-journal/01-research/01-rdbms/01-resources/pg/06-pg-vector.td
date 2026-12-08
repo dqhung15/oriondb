@@ -59,7 +59,7 @@ Every RDBMS tradeoff from sections 01-05 compounds once datasets grow:
 ### What OrionDB borrows vs redesigns
 
 ::: note
-These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-overview/index) for validation against existing systems.
+These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
 :::
 
 | Subsystem | PostgreSQL / pgvector | OrionDB direction |

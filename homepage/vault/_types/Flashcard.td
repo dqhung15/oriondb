@@ -4,5 +4,5 @@ _label: "VDBMS Flashcard"
 _icon: icon.graduation
 properties:
   tags:
-    type: list['algorithm' | 'architecture' | 'data structure' | 'indexing' | 'query' | 'storage' | 'similarity search' | 'vectorization']?
+    type: list['algorithm' | 'architecture' | 'concurrency' | 'data structure' | 'indexing' | 'query' | 'recovery' | 'storage' | 'similarity search' | 'transactions' | 'vectorization']?
 ---

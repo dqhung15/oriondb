@@ -25,13 +25,21 @@ SQL is declarative: users specify *what* they want, not *how* to fetch it. Every
 
 ## Planner: cost-based optimization
 
-- Purely cost-based, no rule-based optimizer or native planner hints.
-- Costs are dimensionless relative estimates from `pg_statistic` (populated by `ANALYZE`). 1 sequential page read = `1.0` by default.
+The query tree from the analyzer describes *what* to fetch. The planner decides *how* to fetch it by estimating the cost of different execution strategies and picking the cheapest one.
+
+- **Purely cost-based**: no rule-based optimizer or native planner hints (only via extensions like `pg_hint_plan`).
+- Costs are **dimensionless relative estimates** from `pg_statistic` (populated by `ANALYZE`). 1 sequential page read = `1.0` by default.
 - Cost has two components (visible in `EXPLAIN`):
   - **Startup cost**: work before the first tuple (e.g. descending a B-tree).
   - **Run cost**: work to fetch all matching tuples.
 
+::: details Why is this relevant?
+The cost model is built around B-tree selectivity and sequential/random page I/O ratios. It has no concept of **ANN recall** or **graph traversal cost**, which matters when we consider how pgvector's HNSW queries are planned.
+:::
+
 ## Executor: scans & joins
+
+The executor walks the plan tree and actually reads/writes pages. For each table access, the planner chooses a **scan method**; for multi-table queries, it also chooses a **join algorithm**.
 
 | Scan Type | Mechanism | When chosen |
 | --- | --- | --- |
@@ -48,7 +56,7 @@ SQL is declarative: users specify *what* they want, not *how* to fetch it. Every
 ## Takeaways for OrionDB
 
 ::: note
-These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-overview/index) for validation against existing systems.
+These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
 :::
 
 - **Skip the SQL compiler tax.**

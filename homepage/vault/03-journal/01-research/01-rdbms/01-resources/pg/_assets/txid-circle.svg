@@ -14,15 +14,15 @@
     <!-- Past half: left semicircle (darker) -->
     <path d="M 0 -110 A 110 110 0 0 0 0 110" fill="none" stroke="#c8d5e3" stroke-width="22"/>
 
-    <!-- Dividing line (horizontal through center) -->
-    <line x1="-130" y1="0" x2="130" y2="0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <!-- Dividing line connecting 100 (top) to 2^31+100 (bottom) -->
+    <line x1="0" y1="-92" x2="0" y2="92" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
 
     <!-- Labels -->
-    <text x="50" y="-40" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">FUTURE</text>
-    <text x="50" y="-22" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - invisible</text>
+    <text x="55" y="0" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">FUTURE</text>
+    <text x="55" y="18" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - invisible</text>
 
-    <text x="-50" y="40" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">PAST</text>
-    <text x="-50" y="58" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - visible</text>
+    <text x="-55" y="0" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">PAST</text>
+    <text x="-55" y="18" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">~2.1 B - visible</text>
 
     <!-- Current txid marker at top of circle -->
     <circle cx="0" cy="-110" r="18" fill="#5b7ba3" stroke="#334155" stroke-width="1.8"/>

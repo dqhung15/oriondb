@@ -10,9 +10,16 @@ The recovery strategy starts from a fundamental design choice about when dirty p
 
 ## Buffer policy: steal / no-force
 
-- **Steal**: dirty pages from uncommitted transactions can be flushed to disk before commit.
-- **No-force**: data pages are not forced to disk on commit (random 8 KB fsyncs would destroy throughput).
-- The solution: **Write-Ahead Logging (WAL)** turns commit durability into fast sequential appends.
+Postgres uses a **steal / no-force** buffer policy:
+
+- **Steal**: dirty pages from uncommitted transactions *can* be flushed to disk before commit. This frees buffer pool slots under memory pressure.
+- **No-force**: data pages are *not* forced to disk on commit. Fsyncing random 8 KB pages on every commit would destroy throughput.
+
+::: warning Problem
+With steal, uncommitted data can reach disk (crash -> partial writes visible). With no-force, committed data may not be on disk yet (crash -> committed writes lost).
+:::
+
+The solution: **Write-Ahead Logging (WAL)** turns commit durability into fast sequential appends, solving both problems at once.
 
 ## WAL structure
 
@@ -28,9 +35,13 @@ WAL is the mechanism that makes steal/no-force work. Two rules: (1) log every pa
 
 ## Full-Page Writes
 
-WAL alone is not enough. There is a subtle problem: Postgres writes 8 KB pages, but OS/disks write 512 B or 4 KB sectors. A power cut mid-flush leaves a **torn page** where delta records cannot be replayed.
+WAL alone is not enough.
 
-The fix: on the first modification to any page after a checkpoint, Postgres logs the **entire 8 KB page** into WAL. Later changes log only small deltas.
+::: warning Problem
+Postgres writes **8 KB pages**, but OS/disks write **512 B or 4 KB sectors**. A power cut mid-flush can leave a **torn page** (half old data, half new). Delta WAL records assume a consistent base page, so they cannot be safely replayed on a torn page.
+:::
+
+The fix: on the **first modification** to any page after a checkpoint, Postgres logs the **entire 8 KB page** (a "full-page image" or "backup block") into WAL. Later changes to the same page (before the next checkpoint) log only small deltas.
 
 ## Checkpoints
 
@@ -47,12 +58,12 @@ With WAL, Full-Page Writes, and checkpoints in place, recovery becomes straightf
 
 ![Crash recovery](./_assets/wal-recovery.svg)
 
-- **No UNDO log needed**: MVCC + `pg_xact` already hides uncommitted tuples after REDO.
+- **No UNDO log needed**: MVCC + the Commit Log (`pg_xact`) already hides uncommitted tuples after REDO.
 
 ## Takeaways for OrionDB
 
 ::: note
-These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-overview/index) for validation against existing systems.
+These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
 :::
 
 - **Borrow WAL + checkpoints.**
@@ -63,6 +74,11 @@ These are initial design hypotheses. See [03-vdbms-overview](../../03-vdbms-over
   - OrionDB can log logical operations (`UPSERT(id, vector, payload)`, `DELETE(id)`) paired with immutable segment writes + atomic rename on checkpoint.
   - No torn pages, no FPI overhead.
 
-::: note Open question
-Postgres's "no UNDO" property relies on MVCC hiding uncommitted tuples via `pg_xact`. OrionDB's proposed model (immutable segments + tombstone bitsets) is fundamentally different. What happens to in-flight writes during a crash? This needs to be resolved alongside the transaction guarantees question. See [03-vdbms-overview](../../03-vdbms-overview/index).
+::: warning Open question
+Postgres's "no UNDO" property relies on MVCC hiding uncommitted tuples via the Commit Log (`pg_xact`). OrionDB's proposed model (immutable segments + tombstone bitsets) is fundamentally different.
+
+- What happens to in-flight writes during a crash?
+- Without `pg_xact` and MVCC visibility, how do we distinguish committed from uncommitted data after recovery?
+
+This needs to be resolved alongside the transaction guarantees question. See [03-vdbms-overview](../../../03-vdbms/index).
 :::
