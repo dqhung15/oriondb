@@ -1,6 +1,6 @@
 ---
 _type: schema
-_label: "VDBMS Flashcard"
+_label: "Flashcard"
 _icon: icon.graduation
 properties:
   tags:
