@@ -1,5 +1,5 @@
 ---
-_label: "Concurrency Control"
+_label: "Concurrency Control Subsystem"
 ---
 
 The previous section showed how a single transaction executes. The next question is what happens when multiple transactions run at the same time.

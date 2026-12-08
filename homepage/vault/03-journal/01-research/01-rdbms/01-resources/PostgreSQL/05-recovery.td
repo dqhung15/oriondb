@@ -1,5 +1,5 @@
 ---
-_label: "Recovery"
+_label: "Recovery Subsystem"
 ---
 
 Recovery protects **Atomicity** and **Durability** against crashes and power loss.
