@@ -1,6 +1,6 @@
 ---
 _type: Flashcard
-_label: 'Why can''t the Postgres planner handle ANN queries well?'
+_label: "Why can't the Postgres planner handle ANN queries well?"
 tags:
   - 'query'
 ---

@@ -6,4 +6,4 @@ tags:
   - 'storage'
 ---
 
-A collection of databases managed by a single Postgres server on a single host, stored under a single directory ($PGDATA).
+A collection of databases managed by a single Postgres server on a single host, stored under a single directory (`$PGDATA`).
