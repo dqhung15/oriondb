@@ -194,8 +194,8 @@ importers:
   homepage:
     devDependencies:
       typerighter:
-        specifier: 0.73.2
-        version: 0.73.2(jiti@2.7.0)(typescript@6.0.3)
+        specifier: 0.74.0
+        version: 0.74.0(jiti@2.7.0)(typescript@6.0.3)
 
 packages:
 
@@ -500,11 +500,11 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@typerighter/rpc-client@0.73.2':
-    resolution: {integrity: sha512-O3bAMdYfS5vDd/I8xCDzl1ay0WTcmMS2G5W54SnPAvBpUhGoE668X0Pve0wEmu1aD6gpTrlfZMhX6Za7286gGQ==}
+  '@typerighter/rpc-client@0.74.0':
+    resolution: {integrity: sha512-zTk2Xb/C2A4kQhrcdSV5sOax7rNrE+puYEMhFzjh040vFnHOcPpVyvf+BqM2l4ct+S5s2UMWpmgPLta6DPozuw==}
 
-  '@typerighter/rpc-server@0.73.2':
-    resolution: {integrity: sha512-KhgXWUeGWnn+gbulu5Z9ByIv6E7CYjetusyum6W3oUemNzhiS1Ry8VJavEhmvx4Q5B2mJ6mNiRz65yTjCKLyJA==}
+  '@typerighter/rpc-server@0.74.0':
+    resolution: {integrity: sha512-pSMfjqkx2m7OP4LoWTIGGh+KxThYb+TmRpdha7VB1wQCl7kFvaPohFeq/HmkhUFayGB1krq67LcEThYOyxLk1w==}
 
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
@@ -857,8 +857,8 @@ packages:
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
 
-  typerighter@0.73.2:
-    resolution: {integrity: sha512-p7frH4kpXNArIm8DgTQdV335Sh2Abvx1gfsAuWWppqi4k5dCtYQyg1SE2Ip6FirBo47+HhcQuLzaDs226AKeVA==}
+  typerighter@0.74.0:
+    resolution: {integrity: sha512-NGyj4EPTbs3x9D7RM/2fA93TrNG6Z4bN7xuP1vIG86Df56My5d/L47+drqnczioyy5uWzcNsJqGEPcfr9srk3A==}
     hasBin: true
     peerDependencies:
       typescript: ^6.0.3
@@ -1206,9 +1206,9 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.1(jiti@2.7.0)
 
-  '@typerighter/rpc-client@0.73.2': {}
+  '@typerighter/rpc-client@0.74.0': {}
 
-  '@typerighter/rpc-server@0.73.2':
+  '@typerighter/rpc-server@0.74.0':
     dependencies:
       dotenv: 18.0.10
 
@@ -1580,7 +1580,7 @@ snapshots:
 
   trim-lines@3.0.1: {}
 
-  typerighter@0.73.2(jiti@2.7.0)(typescript@6.0.3):
+  typerighter@0.74.0(jiti@2.7.0)(typescript@6.0.3):
     dependencies:
       '@clack/prompts': 1.9.0
       '@floating-ui/vue': 2.0.1(vue@3.5.45(typescript@6.0.3))
@@ -1589,8 +1589,8 @@ snapshots:
       '@lucide/vue': 1.73.0(vue@3.5.45(typescript@6.0.3))
       '@shikijs/transformers': 4.6.0
       '@tailwindcss/vite': 4.3.5(vite@8.4.1(jiti@2.7.0))
-      '@typerighter/rpc-client': 0.73.2
-      '@typerighter/rpc-server': 0.73.2
+      '@typerighter/rpc-client': 0.74.0
+      '@typerighter/rpc-server': 0.74.0
       '@vitejs/plugin-vue': 6.0.11(vite@8.4.1(jiti@2.7.0))(vue@3.5.45(typescript@6.0.3))
       cac: 7.1.0
       katex: 0.19.1
