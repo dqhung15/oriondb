@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'What problem does the slotted page layout solve?'
+_icon: icon.zap
 tags:
   - 'storage'
 ---

@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'TOAST'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'storage'

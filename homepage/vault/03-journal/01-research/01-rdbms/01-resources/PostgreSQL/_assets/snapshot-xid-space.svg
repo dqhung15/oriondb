@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Transaction Snapshot: xmin:xmax:xip_list</text>
+  <text x="30" y="50" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">Which txids a transaction treats as committed vs. invisible</text>
+
+  <!-- Number line background -->
+  <rect x="30" y="80" width="740" height="52" rx="4" fill="#f5f5f5" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Region: committed (past) -->
+  <rect x="30" y="80" width="220" height="52" rx="4" fill="#e8f0fb" stroke="none"/>
+  <text x="140" y="100" font-size="10" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5b7ba3">Committed (past)</text>
+  <text x="140" y="116" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">txid &lt; xmin</text>
+  <text x="140" y="128" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Always visible</text>
+
+  <!-- Region: in-progress (xip_list) -->
+  <rect x="250" y="80" width="300" height="52" rx="0" fill="#fff8e6" stroke="none"/>
+  <text x="400" y="100" font-size="10" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#b45309">In-Progress (xip_list)</text>
+  <text x="400" y="116" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">xmin ≤ txid &lt; xmax</text>
+  <text x="400" y="128" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Treat as uncommitted → invisible</text>
+
+  <!-- Region: future -->
+  <rect x="550" y="80" width="220" height="52" rx="4" fill="#f5f5f5" stroke="none"/>
+  <text x="660" y="100" font-size="10" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Future</text>
+  <text x="660" y="116" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">txid ≥ xmax</text>
+  <text x="660" y="128" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Not yet started → invisible</text>
+
+  <!-- Dividers -->
+  <line x1="250" y1="80" x2="250" y2="132" stroke="#334155" stroke-width="1.2"/>
+  <line x1="550" y1="80" x2="550" y2="132" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- xmin label -->
+  <line x1="250" y1="132" x2="250" y2="155" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="250" y="168" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">xmin</text>
+  <text x="250" y="182" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">oldest active txid</text>
+
+  <!-- xmax label -->
+  <line x1="550" y1="132" x2="550" y2="155" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="550" y="168" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">xmax</text>
+  <text x="550" y="182" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">first unassigned txid</text>
+
+  <!-- xip_list dots in in-progress region -->
+  <circle cx="310" cy="106" r="6" fill="#b45309" opacity="0.7"/>
+  <circle cx="400" cy="106" r="6" fill="#b45309" opacity="0.7"/>
+  <circle cx="490" cy="106" r="6" fill="#b45309" opacity="0.7"/>
+  <text x="310" y="110" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#ffffff">T1</text>
+  <text x="400" y="110" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#ffffff">T2</text>
+  <text x="490" y="110" font-size="8" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#ffffff">T3</text>
+  <text x="400" y="204" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#b45309">xip_list = {T1, T2, T3}</text>
+
+  <!-- Example snapshot box -->
+  <rect x="30" y="232" width="740" height="68" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.6"/>
+  <text x="50" y="253" font-size="11" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Example:</text>
+  <text x="50" y="270" font-size="11" font-family="JetBrains Mono, monospace" fill="#5b7ba3">snapshot = 100:105:{101,103}</text>
+  <text x="50" y="288" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">txid &lt; 100 → committed visible   |   txid = 101 or 103 → in-progress (invisible)   |   txid 102 or 104 → committed (visible)   |   txid ≥ 105 → future (invisible)</text>
+</svg>

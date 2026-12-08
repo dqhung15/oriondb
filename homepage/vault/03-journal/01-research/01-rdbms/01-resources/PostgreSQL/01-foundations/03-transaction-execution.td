@@ -1,6 +1,9 @@
 ---
 _label: "Transaction Execution"
+_icon: icon.repeat
 ---
+
+This page explains how PostgreSQL executes a transaction from start to finish: how it assigns transaction IDs, how it handles the finite 32-bit ID space without running out, and what actually happens at commit and abort. These mechanics determine the overhead a general-purpose transaction system imposes and what a vector database can safely skip.
 
 With the query pipeline in place, the next question is how Postgres ensures that a group of reads and writes either all succeed or all fail.
 
@@ -48,16 +51,16 @@ Three `txid` values are reserved and never assigned to real transactions:
 
 Each statement goes through: **lock -> snapshot -> execute**.
 
-- **Lock**: read locks don't block writers. Write locks held until transaction ends. Page-level pins released immediately.
+- **Lock**: read locks do not block writers. Write locks are held until transaction end. Page-level pins are released immediately.
 - **Snapshot**: captures active transactions as `xmin:xmax:xip_list`.
   - `READ COMMITTED`: fresh snapshot per statement.
   - `REPEATABLE READ` / `SERIALIZABLE`: one snapshot for the whole transaction.
 - **Execute**:
-  - Reads: load 8 KB pages, filter tuples via MVCC visibility.
-  - `INSERT`: new tuple with `t_xmin = current_txid`, `t_xmax = 0`.
-  - `DELETE`: logical only, sets `t_xmax = current_txid`.
-  - `UPDATE`: logical delete of old + insert of new version.
-  - All writes append an XLOG record to the WAL buffer and mark the page dirty.
+  - Reads: load 8 KB pages, filter tuples via **MVCC** visibility rules.
+  - `INSERT`: writes a new tuple with `t_xmin = current_txid` and `t_xmax = 0`.
+  - `DELETE`: logical only - sets `t_xmax = current_txid` on the existing tuple.
+  - `UPDATE`: logical delete of old version plus insert of a new version.
+  - All writes append an **XLOG record** to the WAL buffer and mark the page dirty.
 
 ![Inline MVCC update](./_assets/mvcc-inline-update.svg)
 
@@ -88,11 +91,11 @@ The reason commit is cheap despite the `fsync` is that WAL writes are sequential
 Abort is O(1) because:
 
 - Postgres never modifies data in place. Old tuple versions written during the transaction are already on disk.
-- Those tuples carry Creator ID (`t_xmin`) = current txid.
-- Once the Commit Log (`pg_xact`) marks that txid as ABORTED, no future transaction will ever see those tuples.
+- Those tuples carry a Creator ID (`t_xmin`) equal to the aborted txid.
+- Once the Commit Log (`pg_xact`) marks that txid as `ABORTED`, no future transaction will ever see those tuples.
 - No rollback work is needed. `VACUUM` cleans up the dead tuples later.
 
-## Takeaways for OrionDB
+## Takeaways for VDBMS design
 
 ::: note
 These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
@@ -102,5 +105,5 @@ These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/i
 - **Skip multi-statement SQL transaction machinery.** Vector workloads (upserts, deletes, top-k queries) fit single-operation or batch atomic mutations logged directly to WAL, closer to HBase than multi-table SQL transactions.
 
 ::: warning Open question
-What minimal transaction guarantees does OrionDB actually need? Inserting a vector and its metadata atomically, or updating an embedding and deleting the old one, are inherently multi-step. This needs more thought. See [03-vdbms-overview](../../../03-vdbms/index).
+What minimal transaction guarantees does a dedicated VDBMS actually need? Inserting a vector and its metadata atomically, or updating an embedding and deleting the old one, are inherently multi-step. This needs more thought. See [03-vdbms-overview](../../../03-vdbms/index).
 :::

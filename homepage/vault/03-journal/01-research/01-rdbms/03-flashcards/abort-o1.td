@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'What makes abort O(1) in Postgres?'
+_icon: icon.zap
 tags:
   - 'transactions'
 ---

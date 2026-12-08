@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'What is the steal/no-force buffer policy and why does it need WAL?'
+_icon: icon.zap
 tags:
   - 'recovery'
 ---

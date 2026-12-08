@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Steal/No-Force'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'recovery'

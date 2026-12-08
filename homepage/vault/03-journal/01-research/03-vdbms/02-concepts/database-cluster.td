@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Database Cluster'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'storage'

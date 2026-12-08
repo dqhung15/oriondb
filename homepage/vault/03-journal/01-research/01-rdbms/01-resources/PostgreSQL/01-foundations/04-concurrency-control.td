@@ -1,6 +1,9 @@
 ---
 _label: "Concurrency Control Subsystem"
+_icon: icon.layers
 ---
+
+This page explains how PostgreSQL lets multiple transactions run at the same time without corrupting each other's view of the data. It covers **MVCC**, the data structures that support it, how tuple visibility is determined, and why this design creates specific challenges for vector index maintenance.
 
 The previous section showed how a single transaction executes. The next question is what happens when multiple transactions run at the same time.
 
@@ -18,7 +21,7 @@ Postgres solves this with **MVCC (Multi-Version Concurrency Control)**:
 - **Readers never block writers, and writers never block readers.** Each transaction sees a consistent snapshot of the database.
 - **Inline storage** (unlike Oracle/InnoDB rollback segments): all versions live directly inside heap pages.
   - Pro: **O(1) rollback** and **REDO-only** crash recovery (no UNDO log needed).
-  - Con: **dead tuples accumulate** on disk -> requires background `VACUUM` to reclaim space.
+  - Con: **dead tuples accumulate** on disk, requiring background `VACUUM` to reclaim space.
 
 ## Data structures MVCC relies on
 
@@ -33,8 +36,8 @@ Every heap tuple has a 23-byte header (`HeapTupleHeaderData`):
 - **Creator ID** (`t_xmin`): the txid that inserted this tuple.
 - **Deleter ID** (`t_xmax`): the txid that deleted or updated this tuple (`0` if still alive).
 - **Command ID** (`t_cid`): ordering within a single transaction.
-- **Chain pointer** (`t_ctid`): points to the next version of this tuple (self-referencing if latest).
-- **Status flags** (`t_infomask`): includes hint bits for caching commit/abort status.
+- **Chain pointer** (`t_ctid`): points to the next version of this tuple (self-referencing if this is the latest version).
+- **Status flags** (`t_infomask`): includes **hint bits** for caching commit/abort status.
 
 ::: warning Problem
 To determine if a tuple is visible, Postgres needs to know whether the Creator ID (`t_xmin`) and Deleter ID (`t_xmax`) have committed or aborted. Checking the Commit Log (`pg_xact`) on every tuple scan would bottleneck shared memory.
@@ -48,8 +51,8 @@ A subtle side effect: a `SELECT` can dirty a page just by setting hint bits.
 
 Tuple headers tell us *which* transaction created or deleted a row, but not *whether* that transaction committed. That information lives in the Commit Log:
 
-- In-memory array flushed to 256 KB files on checkpoint.
-- **2 bits per transaction**: `IN_PROGRESS`, `COMMITTED`, `ABORTED`, `SUB_COMMITTED`.
+- Maintained as an in-memory array, flushed to 256 KB files on checkpoint.
+- **2 bits per transaction**: `IN_PROGRESS`, `COMMITTED`, `ABORTED`, or `SUB_COMMITTED`.
 - Flipping 2 bits to `COMMITTED` makes all writes of that transaction **visible atomically**. This is the actual moment a transaction "takes effect" for all other transactions.
 
 ### 3. Transaction Snapshot
@@ -59,9 +62,11 @@ Knowing whether a transaction committed is not enough. We also need to know whet
 - Each transaction (or statement, depending on isolation level) records which transactions are active at that moment.
 - Represented as `xmin:xmax:xip_list`:
 
-- **`xmin`**: oldest still-active `txid`. Everything below has finished.
-- **`xmax`**: first unassigned `txid`. Everything at or above has not started.
-- **`xip_list`**: active `txid`s between the two.
+![Transaction snapshot: xmin, xmax, and xip_list regions](../_assets/snapshot-xid-space.svg)
+
+- **`xmin`**: oldest still-active `txid`. Every `txid` below this has finished.
+- **`xmax`**: first unassigned `txid`. Every `txid` at or above this has not started yet.
+- **`xip_list`**: active `txid`s in the range between `xmin` and `xmax`.
 
 Any `txid` active in the snapshot is treated as `IN_PROGRESS` even if it commits right after the snapshot was taken. This is what gives transactions a consistent view of the database.
 
@@ -70,9 +75,9 @@ Any `txid` active in the snapshot is treated as `IN_PROGRESS` even if it commits
 MVCC creates new tuple versions on every write. Two auxiliary structures help manage the resulting space and visibility:
 
 - **FSM** (`_fsm`): locates pages with enough free space for new tuple versions. Without this, Postgres would have to scan pages sequentially to find room.
-- **VM** (`_vm`): 2 bits per heap page:
-  - **All-visible**: lets **index-only scans** skip heap fetches and `VACUUM` skip clean pages.
-  - **All-frozen**: lets freeze scans skip already-frozen pages.
+- **VM** (`_vm`): stores 2 bits per heap page:
+  - **All-visible**: lets **index-only scans** skip heap fetches and lets `VACUUM` skip clean pages.
+  - **All-frozen**: lets freeze scans skip pages whose tuples are already frozen.
 
 ### 5. VACUUM, Freezing & HOT
 
@@ -115,13 +120,13 @@ flowchart TD
 ```
 
 1. **Was this tuple created before my snapshot?**
-   - `t_xmin` is my own txid (I created it), OR
-   - `t_xmin` is committed and not in my snapshot's active list, OR
+   - `t_xmin` is my own txid (I created it).
+   - `t_xmin` is committed and not in my snapshot's active list.
    - `t_xmin` is Frozen (always visible).
 2. **Is this tuple still alive (not deleted before my snapshot)?**
-   - `t_xmax` is `0` (never deleted), OR
-   - `t_xmax` is aborted (delete was rolled back), OR
-   - `t_xmax` is in-progress by another transaction, OR
+   - `t_xmax` is `0` (never deleted).
+   - `t_xmax` is aborted (delete was rolled back).
+   - `t_xmax` is in-progress by another transaction.
    - `t_xmax` committed after my snapshot was taken.
 
 ## Isolation levels
@@ -144,7 +149,7 @@ SSI uses non-blocking **SIREAD predicate locks** to track which tuples each tran
 
 Deadlocks (where two transactions wait on each other's locks) are detected automatically and resolved by aborting one transaction.
 
-## Takeaways for OrionDB
+## Takeaways for VDBMS design
 
 ::: note
 These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
@@ -154,7 +159,7 @@ These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/i
   - Index tuples have no `t_xmin`/`t_xmax` -> ANN candidates still need VM/heap visibility checks.
   - Updating an embedding touches the indexed column -> HOT cannot apply -> full index churn.
   - Deleting nodes in-place inside an HNSW graph risks severing neighbor paths and degrading recall.
-- **OrionDB direction: immutable segments + tombstone bitsets.**
+- **VDBMS approach: immutable segments + tombstone bitsets.**
   - Replace per-tuple MVCC + VACUUM with O(1) soft deletes filtered during search.
   - Reclaim space via background segment compaction + atomic swap.
   - Similar to VACUUM FULL but with zero exclusive lock downtime.

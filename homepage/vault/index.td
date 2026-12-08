@@ -1,4 +1,5 @@
 ---
+_icon: icon.folder
 _meta:
   title: "OrionDB - A Vector Database Built from Scratch"
   description: "Learning project exploring vector database internals: HNSW indexing, similarity search, and storage engine design."

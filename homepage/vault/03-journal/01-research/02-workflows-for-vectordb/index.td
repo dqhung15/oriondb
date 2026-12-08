@@ -1,5 +1,6 @@
 ---
 _label: "Workflows for Vector DBMS"
+_icon: icon.git-branch
 ---
 
 This section researchs about the workflows or the tasks that necessitate vector DBMS.

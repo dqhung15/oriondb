@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'VACUUM'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'concurrency'

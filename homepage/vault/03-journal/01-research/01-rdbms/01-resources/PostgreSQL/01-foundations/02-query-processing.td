@@ -1,6 +1,9 @@
 ---
 _label: "Query Processing"
+_icon: icon.search
 ---
+
+This page traces how PostgreSQL turns a SQL string into result rows, covering the 5-stage pipeline from parsing to execution. Understanding this pipeline explains why adding ANN search to a relational database requires significant workarounds, and informs the case for a focused vector-native query path.
 
 SQL is declarative: users specify *what* they want, not *how* to fetch it. Every query runs inside the client's backend process through a 5-stage pipeline:
 
@@ -28,9 +31,9 @@ SQL is declarative: users specify *what* they want, not *how* to fetch it. Every
 The query tree from the analyzer describes *what* to fetch. The planner decides *how* to fetch it by estimating the cost of different execution strategies and picking the cheapest one.
 
 - **Purely cost-based**: no rule-based optimizer or native planner hints (only via extensions like `pg_hint_plan`).
-- Costs are **dimensionless relative estimates** from `pg_statistic` (populated by `ANALYZE`). 1 sequential page read = `1.0` by default.
+- Costs are **dimensionless relative estimates** derived from `pg_statistic` (populated by `ANALYZE`), where 1 sequential page read equals `1.0` by default.
 - Cost has two components (visible in `EXPLAIN`):
-  - **Startup cost**: work before the first tuple (e.g. descending a B-tree).
+  - **Startup cost**: work done before the first tuple is returned (e.g., descending a B-tree).
   - **Run cost**: work to fetch all matching tuples.
 
 ::: details Why is this relevant?
@@ -53,7 +56,7 @@ The executor walks the plan tree and actually reads/writes pages. For each table
 | **Merge join** | Equi-joins | Sorts both sides, merges with two pointers |
 | **Hash join** | Equi-joins | Builds hash table on inner, probes with outer |
 
-## Takeaways for OrionDB
+## Takeaways for VDBMS design
 
 ::: note
 These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
@@ -61,8 +64,8 @@ These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/i
 
 - **Skip the SQL compiler tax.**
   - Postgres pays a 5-stage pipeline to support arbitrary relational algebra.
-  - A VDBMS exposes a focused API (top-k ANN + metadata filters), so OrionDB can dispatch structured RPC/API requests directly, similar to NoSQL engines.
+  - A dedicated VDBMS exposes a focused API (top-k ANN + metadata filters), so it can dispatch structured RPC/API requests directly, similar to NoSQL engines.
 - **The planner doesn't understand ANN recall.**
   - Postgres's cost model estimates B-tree selectivity, not ANN recall.
   - Choosing between "B-tree filter first" vs "HNSW scan first" is brittle when predicates are selective.
-  - OrionDB should co-design metadata filter bitsets directly inside ANN graph traversal instead of treating them as separate planner paths.
+  - A dedicated VDBMS would co-design metadata filter bitsets directly inside ANN graph traversal instead of treating them as separate planner paths.

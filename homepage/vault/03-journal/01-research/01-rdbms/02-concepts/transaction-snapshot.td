@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Transaction Snapshot'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'concurrency'

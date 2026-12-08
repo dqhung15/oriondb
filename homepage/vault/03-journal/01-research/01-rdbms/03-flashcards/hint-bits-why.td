@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'Why does Postgres need hint bits?'
+_icon: icon.zap
 tags:
   - 'concurrency'
 ---

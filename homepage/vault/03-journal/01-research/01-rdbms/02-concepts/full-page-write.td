@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Full-Page Write'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'recovery'

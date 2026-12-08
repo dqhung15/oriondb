@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">varlena Vector (inline)</text>
+  <text x="30" y="52" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">dim ≤ ~500 → fits in heap tuple.  Contiguous in memory → SIMD-friendly.</text>
+
+  <!-- Outer container -->
+  <rect x="30" y="66" width="740" height="80" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- vl_len_ -->
+  <rect x="50" y="84" width="80" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="90" y="108" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">vl_len_</text>
+  <text x="90" y="78" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">4 B</text>
+
+  <!-- dim -->
+  <rect x="148" y="84" width="64" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="180" y="108" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">dim</text>
+  <text x="180" y="78" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">2 B</text>
+
+  <!-- unused -->
+  <rect x="230" y="84" width="64" height="40" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="262" y="108" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">unused</text>
+  <text x="262" y="78" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">2 B</text>
+
+  <!-- x[0] -->
+  <rect x="318" y="84" width="72" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="354" y="108" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">x[0]</text>
+
+  <!-- x[1] -->
+  <rect x="406" y="84" width="72" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="442" y="108" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">x[1]</text>
+
+  <!-- dots -->
+  <text x="500" y="108" font-size="13" font-weight="600" font-family="Inter, system-ui, sans-serif" fill="#64748b">···</text>
+
+  <!-- x[dim-1] -->
+  <rect x="528" y="84" width="96" height="40" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="576" y="108" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">x[dim-1]</text>
+
+  <!-- float size annotation -->
+  <text x="442" y="78" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">4 B each</text>
+
+  <!-- total -->
+  <text x="660" y="108" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">8 + 4×dim B</text>
+
+  <text x="30" y="176" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">1536-dim float32 = 6,152 bytes total.</text>
+</svg>

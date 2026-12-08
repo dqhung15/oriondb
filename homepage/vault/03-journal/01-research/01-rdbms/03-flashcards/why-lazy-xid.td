@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'Why does Postgres use lazy XID allocation?'
+_icon: icon.zap
 tags:
   - 'transactions'
 ---

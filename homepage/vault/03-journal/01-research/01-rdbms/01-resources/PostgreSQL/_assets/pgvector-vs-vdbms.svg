@@ -1,36 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
 
-  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">pgvector vs OrionDB</text>
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">pgvector vs Dedicated VDBMS</text>
 
   <!-- Left column: pgvector -->
-  <rect x="30" y="56" width="360" height="240" rx="4" fill="#ffffff" stroke="#a85454" stroke-width="1.6"/>
-  <text x="210" y="84" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#a85454">pgvector</text>
+  <rect x="30" y="56" width="360" height="240" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="210" y="84" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">pgvector</text>
 
-  <rect x="50" y="104" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#a85454" stroke-width="1"/>
+  <rect x="50" y="104" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
   <text x="64" y="126" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">2x storage: TOAST + duplicate in HNSW index</text>
 
-  <rect x="50" y="150" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#a85454" stroke-width="1"/>
+  <rect x="50" y="150" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
   <text x="64" y="172" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Random 8 KB I/O, p99 spikes beyond RAM</text>
 
-  <rect x="50" y="196" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#a85454" stroke-width="1"/>
+  <rect x="50" y="196" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
   <text x="64" y="218" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Full-page WAL writes + heavy VACUUM</text>
 
-  <rect x="50" y="242" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#a85454" stroke-width="1"/>
+  <rect x="50" y="242" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
   <text x="64" y="264" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Separate B-tree + ANN, single-node only</text>
 
-  <!-- Right column: OrionDB -->
-  <rect x="410" y="56" width="360" height="240" rx="4" fill="#ffffff" stroke="#5a8a6e" stroke-width="1.6"/>
-  <text x="590" y="84" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5a8a6e">OrionDB</text>
+  <!-- Right column: Dedicated VDBMS -->
+  <rect x="410" y="56" width="360" height="240" rx="4" fill="#ffffff" stroke="#5b7ba3" stroke-width="1.6"/>
+  <text x="590" y="84" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5b7ba3">Dedicated VDBMS</text>
 
-  <rect x="430" y="104" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1"/>
+  <rect x="430" y="104" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1"/>
   <text x="444" y="126" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Contiguous fixed-stride blocks, no TOAST</text>
 
-  <rect x="430" y="150" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1"/>
+  <rect x="430" y="150" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1"/>
   <text x="444" y="172" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Shared-memory HNSW + native quantization</text>
 
-  <rect x="430" y="196" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1"/>
+  <rect x="430" y="196" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1"/>
   <text x="444" y="218" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Logical WAL + tombstone + compaction</text>
 
-  <rect x="430" y="242" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5a8a6e" stroke-width="1"/>
+  <rect x="430" y="242" width="320" height="34" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1"/>
   <text x="444" y="264" font-size="11" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">Filtered ANN + horizontal sharding</text>
 </svg>

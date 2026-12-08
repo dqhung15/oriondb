@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'WAL'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'recovery'

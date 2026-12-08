@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Inline MVCC'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'concurrency'

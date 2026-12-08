@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'What is a Full-Page Write and why is it needed?'
+_icon: icon.zap
 tags:
   - 'recovery'
 ---

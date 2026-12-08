@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">pgvector Scaling Bottlenecks</text>
+  <text x="30" y="52" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">Four compounding limitations as vector datasets grow past memory.</text>
+
+  <!-- Row 1: Random I/O -->
+  <rect x="30" y="68" width="360" height="100" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="50" y="92" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">1. Random I/O Cliff</text>
+  <text x="50" y="110" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">HNSW hop = random 8 KB page read</text>
+  <text x="50" y="126" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">+ TOAST reassembly per distance calc</text>
+  <rect x="50" y="138" width="140" height="18" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="120" y="151" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">in RAM: fast</text>
+  <rect x="200" y="138" width="170" height="18" rx="2" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="285" y="151" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#5b7ba3">past RAM: p99 spikes</text>
+
+  <!-- Row 2: Double storage -->
+  <rect x="410" y="68" width="360" height="100" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="430" y="92" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">2. Double Storage + WAL</text>
+  <text x="430" y="110" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Vectors stored in heap AND index</text>
+  <text x="430" y="126" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Updates = new tuple + new entry + FPW</text>
+  <rect x="430" y="138" width="100" height="18" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="480" y="151" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">2x disk</text>
+  <rect x="540" y="138" width="100" height="18" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="590" y="151" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">WAL bloat</text>
+  <rect x="650" y="138" width="100" height="18" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="700" y="151" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">VACUUM tax</text>
+
+  <!-- Row 3: Hybrid query -->
+  <rect x="30" y="184" width="360" height="100" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="50" y="208" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">3. Hybrid Query Mismatch</text>
+  <text x="50" y="226" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Planner built for B-tree, not ANN</text>
+  <rect x="50" y="240" width="150" height="30" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="125" y="253" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Post-filter:</text>
+  <text x="125" y="265" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">fewer than k results</text>
+  <rect x="210" y="240" width="160" height="30" rx="2" fill="#f5f5f5" stroke="#64748b" stroke-width="1"/>
+  <text x="290" y="253" font-size="9" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#334155">Pre-filter:</text>
+  <text x="290" y="265" font-size="9" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">brute-force fallback</text>
+
+  <!-- Row 4: Single-node -->
+  <rect x="410" y="184" width="360" height="100" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="430" y="208" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">4. Single-Node Ceiling</text>
+  <text x="430" y="226" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">Index must fit in one machine's memory.</text>
+  <text x="430" y="242" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">One backend process per connection.</text>
+  <text x="430" y="258" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#334155">No native sharding. Replicas need full rebuild.</text>
+
+  <text x="30" y="310" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">These four bottlenecks compound with scale and motivate purpose-built vector database systems.</text>
+</svg>

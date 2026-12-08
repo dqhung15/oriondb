@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Commit Log'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'concurrency'

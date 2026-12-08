@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Hint Bits'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'concurrency'

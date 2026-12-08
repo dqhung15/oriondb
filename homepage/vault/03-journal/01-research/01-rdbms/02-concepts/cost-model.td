@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Cost Model'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'query'

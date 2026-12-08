@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'Why does inline MVCC fight vector indexes?'
+_icon: icon.zap
 tags:
   - 'concurrency'
 ---

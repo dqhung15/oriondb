@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'When should you use pgvector vs a dedicated VDBMS?'
+_icon: icon.zap
 tags:
   - 'storage'
 ---

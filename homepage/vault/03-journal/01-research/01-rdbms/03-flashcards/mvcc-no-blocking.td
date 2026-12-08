@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'How does MVCC avoid readers blocking writers?'
+_icon: icon.zap
 tags:
   - 'concurrency'
 ---

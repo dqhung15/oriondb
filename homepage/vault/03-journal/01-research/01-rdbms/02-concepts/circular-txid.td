@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Circular txid'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'transactions'

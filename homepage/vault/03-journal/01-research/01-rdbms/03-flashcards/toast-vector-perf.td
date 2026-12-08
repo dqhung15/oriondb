@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'Why does TOAST hurt vector performance?'
+_icon: icon.zap
 tags:
   - 'storage'
 ---

@@ -1,6 +1,7 @@
 ---
 _type: Flashcard
 _label: 'What is the circular txid wraparound problem?'
+_icon: icon.zap
 tags:
   - 'transactions'
 ---

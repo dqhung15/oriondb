@@ -1,6 +1,7 @@
 ---
 _type: Concept
 _label: 'Slotted Page'
+_icon: icon.star
 status: 'learning'
 tags:
   - 'storage'

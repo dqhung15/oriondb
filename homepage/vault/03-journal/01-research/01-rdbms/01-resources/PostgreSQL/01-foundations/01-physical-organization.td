@@ -1,6 +1,9 @@
 ---
 _label: "Physical Organization"
+_icon: icon.server
 ---
+
+This page explains how PostgreSQL stores data on disk: from the top-level directory structure down to individual 8 KB pages, tuple headers, and the buffer pool. Understanding this layout is the foundation for reasoning about performance, storage overhead, and why general-purpose designs like TOAST and slotted pages are poor fits for fixed-size vector data.
 
 Before looking at how Postgres processes queries or manages transactions, we need to understand how data is physically laid out on disk. Everything starts from a directory.
 
@@ -8,7 +11,7 @@ Before looking at how Postgres processes queries or manages transactions, we nee
 
 - A **database cluster** is a collection of databases managed by a single Postgres server on a single host (not a distributed cluster).
 - Everything lives inside one directory: `$PGDATA`.
-- Every database object gets an **OID** (unsigned 4-byte integer), tracked in system catalogs (`pg_database`, `pg_class`).
+- Every database object gets an **OID** (Object Identifier, unsigned 4-byte integer), tracked in system catalogs (`pg_database`, `pg_class`).
 
 ![Physical layout of a PostgreSQL database cluster](./_assets/pgdata-layout.svg)
 
@@ -24,12 +27,12 @@ Before looking at how Postgres processes queries or manages transactions, we nee
 
 Inside each database directory, every table and index maps to actual files on disk. Understanding this mapping is important because it explains how Postgres locates data and why certain operations (like `TRUNCATE`) cause file renames.
 
-- Each table or index is named by its `relfilenode` (initially = OID, changes on `TRUNCATE`, `REINDEX`, etc.).
-- Files exceeding 1 GB split into segments (`.1`, `.2`, ...) for filesystem portability.
+- Each table or index is named by its **`relfilenode`** (initially equal to its OID, changes on `TRUNCATE`, `REINDEX`, etc.).
+- Files exceeding 1 GB split into numbered segments (`.1`, `.2`, ...) for filesystem portability.
 - Each relation has 3 **forks**:
   - **Fork 0**: main data file (heap or index).
-  - **Fork 1 (`_fsm`)**: Free Space Map, tracks free bytes per page.
-  - **Fork 2 (`_vm`)**: Visibility Map, marks pages as all-visible / all-frozen (tables only).
+  - **Fork 1 (`_fsm`)**: **Free Space Map**, tracks free bytes per page.
+  - **Fork 2 (`_vm`)**: **Visibility Map**, marks pages as all-visible or all-frozen (tables only).
 
 ## Heap files & 8 KB slotted pages
 
@@ -68,9 +71,9 @@ Real-world data regularly exceeds 8 KB per row (text fields, JSON documents, bin
 Postgres solves this with TOAST:
 
 - When the whole tuple exceeds **~2 KB** (`TOAST_TUPLE_THRESHOLD`, roughly 1/4 of a page), large column values are compressed and/or sliced into ~2,000-byte chunks.
-- The chunks are stored in an auxiliary TOAST table, and an 18-byte pointer is left in the heap tuple.
-- Fully transparent to the application.
-- Limits: up to 1 GB per column value.
+- The chunks are stored in an auxiliary **TOAST table**, and an 18-byte pointer is left in the heap tuple.
+- This is fully transparent to the application.
+- Each column value is limited to 1 GB.
 
 The tradeoff: each TOAST read requires following the pointer to a separate table, adding random I/O. For data that is frequently read in full (like vector embeddings), this indirection becomes a bottleneck.
 
@@ -95,7 +98,7 @@ Postgres uses a **multi-process model** with a **shared buffer pool**:
 
 - **1 backend process per client** TCP connection.
 - **Background processes** handle maintenance: `bgwriter`, `checkpointer`, `walwriter`, `autovacuum`.
-- The **Buffer Manager** (`shared_buffers`) mediates all disk I/O in 3 layers:
+- The **Buffer Manager** (configured via `shared_buffers`) mediates all disk I/O in 3 layers:
 
 ```mermaid
 flowchart LR
@@ -112,7 +115,7 @@ flowchart LR
 
 The tradeoff: data cached in `shared_buffers` may also be cached in the **Linux page cache**, wasting RAM (**double buffering**). This matters especially when large HNSW graphs need to fit in memory.
 
-## Takeaways for OrionDB
+## Takeaways for VDBMS design
 
 ::: note
 These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/index) for validation against existing systems.
@@ -127,5 +130,5 @@ These are initial design hypotheses. See [03-vdbms-overview](../../../03-vdbms/i
   - Fixed-dimension vectors belong in a contiguous fixed-stride flat array (`offset = id * D * 4`) for direct SIMD access, with payloads stored separately.
 - **Process-per-connection wastes RAM.**
   - Caching pages in both `shared_buffers` and the Linux page cache wastes memory needed for large HNSW graphs.
-  - A single-process, multi-threaded engine that manages its own buffer pool avoids this.
+  - A purpose-built VDBMS can use a single-process, multi-threaded engine that manages its own buffer pool to avoid this.
   - The choice between `mmap`, `O_DIRECT`, or a hybrid approach is deferred to [03-vdbms-overview](../../../03-vdbms/index).

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b7ba3"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="32" font-size="15" font-weight="700" font-family="Inter, system-ui, sans-serif" fill="#1a1a2e">IVFFlat Index</text>
+  <text x="30" y="52" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">Partition vectors into Voronoi cells via k-means, search nearest cells only.</text>
+
+  <!-- Centroids list -->
+  <rect x="30" y="68" width="180" height="210" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="120" y="92" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Centroids</text>
+
+  <rect x="46" y="104" width="148" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="120" y="123" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#5b7ba3">C0</text>
+
+  <rect x="46" y="140" width="148" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="120" y="159" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#5b7ba3">C1</text>
+
+  <rect x="46" y="176" width="148" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="120" y="195" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">C2</text>
+
+  <rect x="46" y="212" width="148" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2"/>
+  <text x="120" y="231" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">C3</text>
+
+  <text x="120" y="260" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">k-means output</text>
+
+  <!-- Arrows from probed centroids to posting lists -->
+  <path d="M 210 118 L 290 118" fill="none" stroke="#5b7ba3" stroke-width="1.4" marker-end="url(#ar-blue)"/>
+  <path d="M 210 154 L 290 154" fill="none" stroke="#5b7ba3" stroke-width="1.4" marker-end="url(#ar-blue)"/>
+
+  <!-- Posting lists -->
+  <rect x="296" y="68" width="474" height="210" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="533" y="92" font-size="12" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#1a1a2e">Posting Lists</text>
+
+  <!-- List 0 (probed) -->
+  <rect x="316" y="104" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="364" y="123" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v3</text>
+  <rect x="420" y="104" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="468" y="123" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v7</text>
+  <rect x="524" y="104" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="572" y="123" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v12</text>
+  <rect x="628" y="104" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="676" y="123" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v19</text>
+
+  <!-- List 1 (probed) -->
+  <rect x="316" y="140" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="364" y="159" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v1</text>
+  <rect x="420" y="140" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="468" y="159" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v5</text>
+  <rect x="524" y="140" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#5b7ba3" stroke-width="1.4"/>
+  <text x="572" y="159" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#1a1a2e">v14</text>
+
+  <!-- List 2 (not probed) -->
+  <rect x="316" y="176" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="364" y="195" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">v2</text>
+  <rect x="420" y="176" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="468" y="195" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">v8</text>
+
+  <!-- List 3 (not probed) -->
+  <rect x="316" y="212" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="364" y="231" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">v4</text>
+  <rect x="420" y="212" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="468" y="231" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">v11</text>
+  <rect x="524" y="212" width="96" height="28" rx="4" fill="#f5f5f5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="572" y="231" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">v16</text>
+
+  <text x="533" y="260" font-size="10" font-family="Inter, system-ui, sans-serif" text-anchor="middle" fill="#64748b">Solid = probed (exhaustive scan)    Dashed = skipped</text>
+
+  <text x="30" y="296" font-size="10" font-family="Inter, system-ui, sans-serif" fill="#64748b">probes = 2 of 4 lists.  Vectors in skipped cells are invisible to the query.</text>
+</svg>
