@@ -1,6 +1,6 @@
 ---
 _label: "Transaction Execution"
-_icon: icon.repeat
+_icon: icon.rotate
 ---
 
 This page explains how PostgreSQL executes a transaction from start to finish: how it assigns transaction IDs, how it handles the finite 32-bit ID space without running out, and what actually happens at commit and abort. These mechanics determine the overhead a general-purpose transaction system imposes and what a vector database can safely skip.
